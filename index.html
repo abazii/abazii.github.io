@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muhammad Dzaki | Cyber Portfolio</title>
     <!-- Tailwind CSS Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tailwind Config for High-End Cyber Theme -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        darkbg: '#030712', /* Ultra Deep Black */
-                        darkcard: 'rgba(9, 13, 26, 0.75)', /* Translucent Obsidian */
+                        darkbg: '#02040a', /* Ultra Deep Cyber Black */
+                        darkcard: 'rgba(6, 10, 23, 0.65)', /* Translucent Obsidian */
                         neonBlue: '#00d2ff', /* Electric Cyber Blue */
                         neonElectric: '#0055ff', /* Laser Blue */
                         neonMint: '#00ffcc', /* High-Velocity Mint Green */
+                        neonPink: '#ff007f', /* Overclock Cyber Pink */
                         neonDarker: '#001a33'
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Fira Code', 'monospace'],
                         mono: ['Fira Code', 'monospace']
                     }
                 }
@@ -30,41 +30,79 @@
     <!-- FontAwesome Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         body {
-            background-color: #030712;
+            background-color: #02040a;
             color: #f3f4f6;
             overflow-x: hidden;
+            font-family: 'Fira Code', 'Courier New', monospace;
         }
         
+        /* Glassmorphism Premium */
         .glass-card {
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(0, 210, 255, 0.12);
-            background: rgba(6, 10, 23, 0.75);
-            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 210, 255, 0.15);
+            background: rgba(6, 10, 23, 0.7);
+            box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.05);
         }
 
-        .cyber-border {
+        /* HUD Tech Corners */
+        .hud-corners {
             position: relative;
-            overflow: hidden;
         }
-        
-        .cyber-border::before {
+        .hud-corners::before, .hud-corners::after {
             content: '';
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 210, 255, 0.4), transparent);
-            transition: left 0.5s ease;
+            width: 12px;
+            height: 12px;
+            border-color: #00d2ff;
+            border-style: solid;
+            pointer-events: none;
+            transition: all 0.3s ease;
         }
-        
-        .cyber-border:hover::before {
-            left: 100%;
+        /* Top-Left Corner */
+        .hud-corners::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+        }
+        /* Bottom-Right Corner */
+        .hud-corners::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
+        }
+        .hud-corners:hover::before {
+            width: 20px;
+            height: 20px;
+            border-color: #00ffcc;
+        }
+        .hud-corners:hover::after {
+            width: 20px;
+            height: 20px;
+            border-color: #00ffcc;
+        }
+
+        /* Cyberpunk Glitch Text Effect */
+        .glitch-text {
+            position: relative;
+            text-shadow: 0.05em 0 0 rgba(195, 255, 152, 0.75),
+                         -0.025em -0.05em 0 rgba(0, 85, 255, 0.75),
+                         0.025em 0.05em 0 rgba(0, 255, 204, 0.75);
+            animation: glitch 1.5s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 rgba(255, 0, 127, 0.75), -0.05em -0.025em 0 rgba(0, 85, 255, 0.75); }
+            14% { text-shadow: 0.05em 0 0 rgba(255, 0, 127, 0.75), -0.05em -0.025em 0 rgba(0, 85, 255, 0.75); }
+            15% { text-shadow: -0.05em -0.025em 0 rgba(255, 0, 127, 0.75), 0.025em 0.025em 0 rgba(0, 255, 204, 0.75); }
+            49% { text-shadow: -0.05em -0.025em 0 rgba(255, 0, 127, 0.75), 0.025em 0.025em 0 rgba(0, 255, 204, 0.75); }
+            50% { text-shadow: 0.025em 0.05em 0 rgba(255, 0, 127, 0.75), 0.05em 0 0 rgba(0, 85, 255, 0.75); }
+            99% { text-shadow: 0.025em 0.05em 0 rgba(255, 0, 127, 0.75), 0.05em 0 0 rgba(0, 85, 255, 0.75); }
+            100% { text-shadow: -0.025em 0 0 rgba(255, 0, 127, 0.75), -0.025em -0.025em 0 rgba(0, 255, 204, 0.75); }
         }
 
         .gradient-text {
@@ -73,7 +111,7 @@
             background-clip: text;
             color: transparent;
             background-size: 200% auto;
-            animation: textFlow 5s linear infinite;
+            animation: textFlow 4s linear infinite;
         }
 
         @keyframes textFlow {
@@ -83,49 +121,67 @@
         }
 
         .scanline {
-            background: linear-gradient(
-                to bottom,
-                rgba(255,255,255,0),
-                rgba(255,255,255,0) 50%,
-                rgba(0, 210, 255, 0.08) 50%,
-                rgba(0, 210, 255, 0.08)
-            );
-            background-size: 100% 4px;
+            position: relative;
+        }
+        .scanline::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 210, 255, 0.12) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+            z-index: 2;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
         }
 
-        /* High-fidelity glowing space backdrop */
+        /* Glowing spaces */
         .hero-bg {
-            background: radial-gradient(circle at 10% 20%, rgba(0, 85, 255, 0.18), transparent 45%),
-                        radial-gradient(circle at 90% 80%, rgba(0, 210, 255, 0.18), transparent 45%),
-                        radial-gradient(circle at 50% 50%, rgba(3, 7, 18, 1), rgba(3, 7, 18, 0.85));
+            background: radial-gradient(circle at 10% 20%, rgba(0, 85, 255, 0.15), transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(0, 255, 204, 0.12), transparent 50%),
+                        radial-gradient(circle at 50% 50%, #02040a, #030712);
         }
 
-        /* High Tech Custom Scrollbar */
+        /* Scrollbar */
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #030712;
+            background: #02040a;
         }
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(#0055ff, #00d2ff);
-            border-radius: 4px;
+            background: linear-gradient(#0055ff, #00ffcc);
+            border-radius: 3px;
         }
 
         .tilt-hover {
-            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease;
         }
         .tilt-hover:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 16px 45px rgba(0, 210, 255, 0.25);
-            border-color: rgba(0, 210, 255, 0.4);
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 45px rgba(0, 210, 255, 0.2);
+            border-color: rgba(0, 210, 255, 0.45);
+        }
+
+        /* Radar click visual ring */
+        .click-ring {
+            position: fixed;
+            border: 2px solid #00d2ff;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: ping-ring 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+            z-index: 9999;
+        }
+        @keyframes ping-ring {
+            0% { width: 0px; height: 0px; opacity: 1; }
+            100% { width: 120px; height: 120px; opacity: 0; border-color: #00ffcc; }
         }
     </style>
 </head>
-<body class="font-sans antialiased">
+<body class="font-mono antialiased text-gray-200">
 
-    <!-- Interactive Plexus Particle Background -->
-    <canvas id="plexus-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-50"></canvas>
+    <!-- Interactive Multilayered Plexus & Floating Particles Background -->
+    <canvas id="plexus-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
 
     <nav class="fixed w-full z-50 top-0 transition-all duration-300 border-b border-white/5" id="navbar">
         <div class="max-w-7xl mx-auto px-6 py-4">
@@ -145,11 +201,11 @@
                         <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-neonMint transition-all duration-300 group-hover:w-full"></span>
                     </a>
                     <a href="#projects" class="text-gray-300 hover:text-neonBlue transition-all duration-300 relative group py-2">
-                        // projects
+                        // deployments
                         <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span>
                     </a>
                     <a href="#skills" class="text-gray-300 hover:text-neonMint transition-all duration-300 relative group py-2">
-                        // skills
+                        // arsenal
                         <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-neonMint transition-all duration-300 group-hover:w-full"></span>
                     </a>
                     <a href="#contact" class="px-5 py-2 glass-card rounded-md text-neonBlue hover:bg-neonBlue/10 hover:border-neonBlue transition-all duration-300 border border-neonBlue/20">
@@ -162,21 +218,20 @@
             </div>
         </div>
         
-        <!-- Mobile Dropdown Navigation -->
+        <!-- Mobile Navigation -->
         <div id="mobile-nav" class="md:hidden glass-card absolute top-full left-0 w-full hidden border-b border-white/10">
             <div class="px-6 py-6 flex flex-col space-y-4 font-mono text-base">
                 <a href="#home" class="hover:text-neonBlue py-2 block border-b border-white/5">// home</a>
                 <a href="#about" class="hover:text-neonMint py-2 block border-b border-white/5">// about</a>
-                <a href="#projects" class="hover:text-neonBlue py-2 block border-b border-white/5">// projects</a>
-                <a href="#skills" class="hover:text-neonMint py-2 block border-b border-white/5">// skills</a>
+                <a href="#projects" class="hover:text-neonBlue py-2 block border-b border-white/5">// deployments</a>
+                <a href="#skills" class="hover:text-neonMint py-2 block border-b border-white/5">// arsenal</a>
                 <a href="#contact" class="hover:text-neonBlue py-2 block">// contact</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section id="home" class="min-h-screen flex items-center justify-center relative hero-bg pt-24 lg:pt-0 z-10 overflow-hidden">
-        <!-- Tech grid background -->
+        <!-- Tech grid background with responsive opacity -->
         <div class="absolute inset-0 bg-[linear-gradient(rgba(0,210,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(0,210,255,0.015)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-6 w-full py-12">
@@ -185,44 +240,43 @@
                 <div class="space-y-8 text-center lg:text-left lg:col-span-7">
                     <div>
                         <div class="inline-flex items-center px-4 py-1.5 glass-card rounded-full border border-neonBlue/30 gap-2 mb-6">
-                            <span class="w-2.5 h-2.5 rounded-full bg-neonMint animate-pulse"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-neonMint animate-ping"></span>
                             <span class="text-xs font-mono font-bold tracking-widest text-neonBlue">SYSTEM DEPLOYMENT // ONLINE</span>
                         </div>
                         <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-none text-white">
                             Hi, I am <br>
-                            <span class="gradient-text font-black">Muhammad Dzaki</span>
+                            <span class="gradient-text font-black glitch-text">Muhammad Dzaki</span>
                         </h1>
-                        <p class="text-lg md:text-xl text-gray-300 mt-6 max-w-2xl mx-auto lg:mx-0 font-normal">
+                        <p class="text-base md:text-lg text-gray-300 mt-6 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
                             Full-Stack Web Engineer &amp; Informatics Student. Architecting responsive web logic and scalable software systems with premium dark mode aesthetics.
                         </p>
                     </div>
 
-                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start pt-4 font-mono">
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start pt-2 font-mono">
                         <a href="#projects" class="px-8 py-4 bg-gradient-to-r from-neonBlue to-neonElectric hover:from-neonElectric hover:to-neonBlue rounded-lg font-bold text-white shadow-lg hover:shadow-neonBlue/30 transition-all duration-300 border border-white/10 flex items-center gap-2">
-                            <span>Inspect Deployments</span> <i class="fa-solid fa-terminal text-sm"></i>
+                            <span>Inspect Deployments >_</span>
                         </a>
-                        <a href="#contact" class="px-8 py-4 glass-card hover:bg-white/5 rounded-lg font-bold hover:text-neonBlue transition-all duration-300 flex items-center gap-2">
+                        <button onclick="simulateDossierPrint()" class="px-8 py-4 glass-card hover:bg-white/5 rounded-lg font-bold text-gray-300 hover:text-neonBlue transition-all duration-300 flex items-center gap-2 border border-white/10">
                             <span>Get Dossier</span> <i class="fa-solid fa-download text-sm"></i>
-                        </a>
+                        </button>
                     </div>
 
-                    <!-- Social Networks -->
+                    <!-- Social Networks (Left Aligned matching image_c782fe.jpg) -->
                     <div class="flex justify-center lg:justify-start gap-4 pt-4">
-                        <a href="https://id.linkedin.com/in/rifanijuni" target="_blank" class="w-12 h-12 glass-card rounded-full flex items-center justify-center hover:text-neonBlue hover:border-neonBlue/50 hover:scale-110 transition-all duration-300">
+                        <a href="https://id.linkedin.com/in/rifanijuni" target="_blank" class="w-12 h-12 glass-card rounded-full flex items-center justify-center hover:text-neonBlue hover:border-neonBlue/50 hover:scale-110 transition-all duration-300 border border-white/10 text-white">
                             <i class="fab fa-linkedin-in text-lg"></i>
                         </a>
-                        <a href="https://github.com/rifanijuni/" target="_blank" class="w-12 h-12 glass-card rounded-full flex items-center justify-center hover:text-neonMint hover:border-neonMint/50 hover:scale-110 transition-all duration-300">
+                        <a href="https://github.com/rifanijuni/" target="_blank" class="w-12 h-12 glass-card rounded-full flex items-center justify-center hover:text-neonMint hover:border-neonMint/50 hover:scale-110 transition-all duration-300 border border-white/10 text-white">
                             <i class="fab fa-github text-lg"></i>
                         </a>
-                        <a href="https://www.instagram.com/rifanijuni/" target="_blank" class="w-12 h-12 glass-card rounded-full flex items-center justify-center hover:text-neonBlue hover:border-neonBlue/50 hover:scale-110 transition-all duration-300">
+                        <a href="https://www.instagram.com/rifanijuni/" target="_blank" class="w-12 h-12 glass-card rounded-full flex items-center justify-center hover:text-neonBlue hover:border-neonBlue/50 hover:scale-110 transition-all duration-300 border border-white/10 text-white">
                             <i class="fab fa-instagram text-lg"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Interactive Hacker Terminal Right Section -->
                 <div class="lg:col-span-5 w-full">
-                    <div class="glass-card rounded-xl overflow-hidden shadow-2xl border border-white/10 w-full max-w-md mx-auto scanline">
+                    <div class="glass-card rounded-xl overflow-hidden shadow-2xl border border-white/10 w-full max-w-md mx-auto scanline hud-corners">
                         <!-- Terminal Bar -->
                         <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-white/5 font-mono text-xs text-gray-500">
                             <div class="flex items-center space-x-2">
@@ -234,8 +288,8 @@
                             <i class="fa-solid fa-shield-halved text-neonBlue"></i>
                         </div>
                         
-                        <!-- Terminal Screen -->
-                        <div class="p-6 font-mono text-xs space-y-4 bg-slate-950/80 min-h-[320px] max-h-[380px] overflow-y-auto" id="terminal-content">
+                        <!-- Terminal Screen with pre-rendered exact selection highlight box -->
+                        <div class="p-6 font-mono text-xs space-y-4 bg-slate-950/85 min-h-[340px] max-h-[400px] overflow-y-auto" id="terminal-content">
                             <div>
                                 <span class="text-neonMint">guest@dzaki.dev</span>:<span class="text-neonBlue">~</span>$ neofetch
                             </div>
@@ -251,7 +305,10 @@
                                 <div class="col-span-8 space-y-1">
                                     <div class="text-white font-bold text-sm">dzaki@system</div>
                                     <div class="text-[10px] text-gray-500">----------------------</div>
-                                    <div><span class="text-neonBlue">OS</span>: Arch Linux x86_64</div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-neonBlue">OS</span>: 
+                                        <span class="bg-indigo-600 px-1.5 py-0.5 text-white font-bold rounded-sm text-[10px] select-all">Arch Linux x86_64</span>
+                                    </div>
                                     <div><span class="text-neonBlue">Uptime</span>: 4 years, 2 months</div>
                                     <div><span class="text-neonBlue">Shell</span>: zsh 5.9</div>
                                     <div><span class="text-neonBlue">Role</span>: Full-Stack Developer</div>
@@ -277,8 +334,7 @@
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-24 relative overflow-hidden z-10 border-t border-white/5">
+    <section id="about" class="py-24 relative overflow-hidden z-10 border-t border-white/5 bg-slate-950/40">
         <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="grid lg:grid-cols-2 gap-16 items-center">
                 <!-- Hacker Profile Illustration -->
@@ -291,7 +347,7 @@
                         
                         <!-- Avatar Shield Wrapper -->
                         <div class="absolute inset-12 rounded-full overflow-hidden glass-card border-2 border-neonBlue/30 flex items-center justify-center shadow-lg hover:shadow-neonBlue/30 transition-all duration-500">
-                            <!-- Custom SVG Avatar representing a cool cyberpunk male developer -->
+                            <!-- Custom SVG Cyber Avatar -->
                             <svg viewBox="0 0 100 100" class="w-full h-full object-cover">
                                 <defs>
                                     <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -304,7 +360,6 @@
                                     </linearGradient>
                                 </defs>
                                 <rect width="100" height="100" fill="#060b19"/>
-                                <!-- Grid background behind avatar -->
                                 <path d="M 0 10 L 100 10 M 0 20 L 100 20 M 0 30 L 100 30 M 0 40 L 100 40 M 0 50 L 100 50 M 0 60 L 100 60 M 0 70 L 100 70 M 0 80 L 100 80 M 0 90 L 100 90" stroke="rgba(0, 210, 255, 0.06)" stroke-width="0.5"/>
                                 <path d="M 10 0 L 10 100 M 20 0 L 20 100 M 30 0 L 30 100 M 40 0 L 40 100 M 50 0 L 50 100 M 60 0 L 60 100 M 70 0 L 70 100 M 80 0 L 80 100 M 90 0 L 90 100" stroke="rgba(0, 210, 255, 0.06)" stroke-width="0.5"/>
                                 
@@ -333,7 +388,7 @@
                                 <line x1="32" y1="48" x2="68" y2="48" stroke="#00ffcc" stroke-width="1" />
                                 <circle cx="50" cy="43" r="1.5" fill="#ffffff" />
                                 
-                                <!-- Subtle mouth line / smirk -->
+                                <!-- Subtle mouth line -->
                                 <path d="M44 57 Q 50 61, 54 57" stroke="#00ffcc" stroke-width="1.5" fill="none" />
                             </svg>
                         </div>
@@ -341,11 +396,11 @@
                         <!-- Floating Tech Tags -->
                         <div class="absolute -top-4 -right-4 glass-card p-4 rounded-xl shadow-lg border border-neonBlue/30 flex items-center gap-3">
                             <span class="w-3.5 h-3.5 bg-neonMint rounded-full animate-ping"></span>
-                            <span class="text-xs font-mono tracking-widest text-white">OPEN TO WORK</span>
+                            <span class="text-xs font-mono tracking-widest text-white">READY FOR TASK</span>
                         </div>
                         <div class="absolute -bottom-6 -left-6 glass-card p-4 rounded-xl shadow-lg border border-neonElectric/30 flex items-center gap-3">
-                            <i class="fa-solid fa-code text-neonBlue text-lg animate-pulse"></i>
-                            <span class="text-xs font-mono text-gray-300">Clean Architecture</span>
+                            <i class="fa-solid fa-microchip text-neonBlue text-lg animate-pulse"></i>
+                            <span class="text-xs font-mono text-gray-300">Modular Solutions</span>
                         </div>
                     </div>
                 </div>
@@ -354,40 +409,40 @@
                 <div class="space-y-8 order-1 lg:order-2">
                     <div class="relative">
                         <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-                            About <span class="gradient-text">The Developer</span>
+                            About <span class="gradient-text">The Engineer</span>
                         </h2>
                         <div class="absolute -bottom-3 left-0 w-24 h-[3px] bg-gradient-to-r from-neonBlue to-neonMint"></div>
                     </div>
 
                     <div class="space-y-6 text-gray-300 leading-relaxed font-light">
                         <p class="text-xl font-normal text-white">
-                            Hey, I'm <span class="text-neonBlue font-semibold font-mono">Muhammad Dzaki</span>. I am an Informatics student and full-stack software enthusiast focused on building clean backends and ultra-responsive frontend architectures.
+                            Hey, I'm <span class="text-neonBlue font-semibold font-mono">Muhammad Dzaki Nurfadhil</span>. Saya adalah mahasiswa Informatika UPN "Veteran" Yogyakarta yang berfokus pada administrasi jaringan, perakitan perangkat keras, dan rekayasa data.
                         </p>
                         <p>
-                            Currently studying and researching modular backend environments, I specialize in crafting secure, optimized systems with <span class="text-neonMint font-medium">PHP/Laravel</span> and modernizing user experiences with dynamic <span class="text-neonBlue font-medium">TypeScript/JavaScript</span> interactions.
+                            Berbekal fondasi kuat dari **Teknik Komputer dan Jaringan (TKJ)**, saya memiliki keahlian praktis dalam memelihara laboratorium komputer, troubleshooting konektivitas jaringan LAN/WLAN saat ujian sekolah, serta mengelola tabulasi data akademik berskala besar dengan Microsoft Excel.
                         </p>
                         <p>
-                            I hold a strong belief in continuous optimization. I enjoy configuring system environments, designing robust relational databases, and studying microservices that maintain performance under high traffic.
+                            Saya sangat antusias terhadap perancangan jaringan lokal yang stabil, perakitan PC, sirkuit server, serta memiliki ketertarikan tinggi dalam dunia kreatif seperti fotografi dan editing visual menggunakan Canva.
                         </p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 pt-4">
                         <div class="glass-card p-4 rounded-xl border border-neonBlue/20 hover:border-neonBlue/40 transition-colors flex items-center gap-4">
-                            <div class="w-12 h-12 bg-neonBlue/10 text-neonBlue rounded-lg flex items-center justify-center">
+                            <div class="w-12 h-12 bg-neonBlue/10 text-neonBlue rounded-lg flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-map-location-dot text-xl"></i>
                             </div>
                             <div>
-                                <div class="text-xs text-gray-500 font-mono">OPERATIONAL BASE</div>
-                                <div class="font-bold text-sm text-white">Yogyakarta, ID</div>
+                                <div class="text-xs text-gray-500 font-mono">BASE LOCATION</div>
+                                <div class="font-bold text-sm text-white">Magelang & Yogya</div>
                             </div>
                         </div>
                         <div class="glass-card p-4 rounded-xl border border-neonMint/20 hover:border-neonMint/40 transition-colors flex items-center gap-4">
-                            <div class="w-12 h-12 bg-neonMint/10 text-neonMint rounded-lg flex items-center justify-center">
+                            <div class="w-12 h-12 bg-neonMint/10 text-neonMint rounded-lg flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-user-graduate text-xl"></i>
                             </div>
                             <div>
                                 <div class="text-xs text-gray-500 font-mono">DISCIPLINE</div>
-                                <div class="font-bold text-sm text-white">Informatics</div>
+                                <div class="font-bold text-sm text-white">Informatics (S1)</div>
                             </div>
                         </div>
                     </div>
@@ -396,7 +451,74 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <section class="py-24 relative overflow-hidden z-10 border-t border-white/5 bg-slate-950/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-12">
+                
+                <!-- Left: Education (UPNVY & SMK TKJ) -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div class="relative mb-6">
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <i class="fa-solid fa-graduation-cap text-neonBlue"></i> Atikan / Education
+                        </h2>
+                        <div class="absolute -bottom-2 left-0 w-16 h-[2px] bg-neonBlue"></div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-xl border border-white/5 hover:border-neonBlue/30 transition-all duration-300 relative hud-corners">
+                            <span class="text-xs font-mono text-neonBlue font-semibold">2025 - PRESENT</span>
+                            <h3 class="text-lg font-bold text-white mt-1">S1 Informatika</h3>
+                            <p class="text-sm text-neonMint">Universitas Pembangunan Nasional "Veteran" Yogyakarta</p>
+                            <p class="text-gray-400 text-xs mt-3 font-light">Mendalami rekayasa perangkat lunak, struktur data digital, komputasi terdistribusi, serta optimasi sistem operasi moderen.</p>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-xl border border-white/5 hover:border-neonBlue/30 transition-all duration-300 relative hud-corners">
+                            <span class="text-xs font-mono text-neonBlue font-semibold">GRADUATED 2024</span>
+                            <h3 class="text-lg font-bold text-white mt-1">Teknik Komputer dan Jaringan (TKJ)</h3>
+                            <p class="text-sm text-neonMint">SMK Bina Insan Mandiri</p>
+                            <p class="text-gray-400 text-xs mt-3 font-light">Fokus mendalami infrastruktur jaringan fisik, perakitan perangkat keras PC/Laptop, server administration (Windows/Linux), dan troubleshooting LAN/WLAN.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Experience (SMK BIM Lab & Gema Komputer) -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div class="relative mb-6">
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <i class="fa-solid fa-briefcase text-neonMint"></i> Pangalaman Kerja / Experience
+                        </h2>
+                        <div class="absolute -bottom-2 left-0 w-16 h-[2px] bg-neonMint"></div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-xl border border-white/5 hover:border-neonMint/30 transition-all duration-300 relative hud-corners">
+                            <span class="text-xs font-mono text-neonMint font-semibold">TAHUN 2024</span>
+                            <h3 class="text-lg font-bold text-white mt-1">Pengelola Laboratorium Komputer</h3>
+                            <p class="text-sm text-neonBlue">SMK Bina Insan Mandiri</p>
+                            <ul class="text-gray-400 text-xs mt-3 space-y-1.5 font-light list-disc list-inside">
+                                <li>Pemeliharaan rutin (maintenance) hardware &amp; software lab.</li>
+                                <li>Troubleshooting jaringan lokal (LAN) ujian berbasis komputer.</li>
+                                <li>Configuring Windows OS agar stabil untuk ratusan pengguna harian.</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-xl border border-white/5 hover:border-neonMint/30 transition-all duration-300 relative hud-corners">
+                            <span class="text-xs font-mono text-neonMint font-semibold">TAHUN 2023</span>
+                            <h3 class="text-lg font-bold text-white mt-1">Retail Representative &amp; Tech Support</h3>
+                            <p class="text-sm text-neonBlue">Gema Komputer (Intel Retail)</p>
+                            <ul class="text-gray-400 text-xs mt-3 space-y-1.5 font-light list-disc list-inside">
+                                <li>Konsultasi spesifikasi prosesor Intel &amp; perakitan unit komputer.</li>
+                                <li>Mencapai target pemasaran retail hardware secara persuasif.</li>
+                                <li>Troubleshooting kerusakan hardware dasar komponen PC pelanggan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <section id="projects" class="py-24 relative overflow-hidden z-10 border-t border-white/5">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16 relative">
@@ -405,106 +527,104 @@
                 </h2>
                 <div class="w-24 h-[3px] bg-gradient-to-r from-neonBlue to-neonMint mx-auto"></div>
                 <p class="text-gray-400 mt-6 max-w-2xl mx-auto font-light">
-                    Explore functional, curated backend &amp; infrastructure projects designed with high integrity and responsive performance.
+                    Kumpulan proyek nyata sarta simulasi infrastruktur, database, sareng proyék kreatif anu parantos dikembangkeun ku simkuring.
                 </p>
             </div>
 
             <!-- Projects Grid -->
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Project 1 -->
-                <div class="glass-card rounded-xl overflow-hidden shadow-xl tilt-hover flex flex-col group border border-white/5 hover:border-neonBlue/30">
+                <div class="glass-card rounded-xl overflow-hidden shadow-xl tilt-hover flex flex-col group border border-white/5 hover:border-neonBlue/30 relative hud-corners">
                     <div class="relative overflow-hidden h-48 bg-gradient-to-br from-slate-900 to-indigo-950/80 flex items-center justify-center p-6">
                         <div class="absolute inset-0 bg-[linear-gradient(rgba(0,210,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,210,255,0.02)_1px,transparent_1px)] bg-[size:15px_15px]"></div>
-                        <i class="fa-solid fa-box text-6xl text-neonBlue/40 group-hover:scale-110 group-hover:text-neonBlue/60 transition-all duration-500"></i>
-                        <span class="absolute top-4 right-4 bg-neonBlue/20 text-neonBlue text-[10px] font-mono font-bold tracking-widest px-3 py-1 rounded-full border border-neonBlue/30">PRODUCTION</span>
+                        <i class="fa-solid fa-server text-6xl text-neonBlue/40 group-hover:scale-110 group-hover:text-neonBlue/60 transition-all duration-500"></i>
+                        <span class="absolute top-4 right-4 bg-neonBlue/20 text-neonBlue text-[10px] font-mono font-bold tracking-widest px-3 py-1 rounded-full border border-neonBlue/30">SYSTEM</span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
                             <h3 class="text-xl font-bold text-white group-hover:text-neonBlue transition-colors duration-300 flex items-center gap-2">
                                 <span>School Inventory System</span>
-                                <i class="fa-solid fa-server text-sm text-neonBlue"></i>
+                                <i class="fa-solid fa-desktop text-sm text-neonBlue animate-pulse"></i>
                             </h3>
                             <p class="text-gray-400 text-sm mt-3 font-light">
-                                Comprehensive, production-ready school asset tracking and hardware inventory manager built with high relational logic.
+                                Sistem manajemen aset lab komputer sakola berbasis database relasional anu rapih pikeun tracking unit PC sarta hardware.
                             </p>
                         </div>
                         <div class="mt-6">
                             <div class="flex flex-wrap gap-2 mb-4 font-mono">
-                                <span class="text-[10px] bg-neonBlue/10 text-neonBlue border border-neonBlue/20 px-2.5 py-1 rounded">Laravel</span>
-                                <span class="text-[10px] bg-neonMint/10 text-neonMint border border-neonMint/20 px-2.5 py-1 rounded">MySQL</span>
-                                <span class="text-[10px] bg-slate-800 text-gray-300 px-2.5 py-1 rounded">Tailwind</span>
+                                <span class="text-[10px] bg-neonBlue/10 text-neonBlue border border-neonBlue/20 px-2.5 py-1 rounded">Excel Data</span>
+                                <span class="text-[10px] bg-neonMint/10 text-neonMint border border-neonMint/20 px-2.5 py-1 rounded">VBA Ledger</span>
+                                <span class="text-[10px] bg-slate-800 text-gray-300 px-2.5 py-1 rounded">Tabulation</span>
                             </div>
                             <div class="flex justify-between items-center pt-2 border-t border-white/5">
-                                <a href="https://github.com/rifanijuni/sinvent_1" target="_blank" class="text-xs text-gray-400 hover:text-white font-mono flex items-center gap-1.5 transition-colors">
+                                <a href="https://github.com/abazii" target="_blank" class="text-xs text-gray-400 hover:text-white font-mono flex items-center gap-1.5 transition-colors">
                                     <i class="fab fa-github"></i> Repository
                                 </a>
-                                <a href="#" class="text-xs text-neonBlue hover:underline font-mono flex items-center gap-1">
-                                    Launch <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                </a>
+                                <span class="text-xs text-neonBlue font-mono">Hardware Trace</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="glass-card rounded-xl overflow-hidden shadow-xl tilt-hover flex flex-col group border border-white/5 hover:border-neonMint/30">
+                <div class="glass-card rounded-xl overflow-hidden shadow-xl tilt-hover flex flex-col group border border-white/5 hover:border-neonMint/30 relative hud-corners">
                     <div class="relative overflow-hidden h-48 bg-gradient-to-br from-slate-900 to-teal-950/80 flex items-center justify-center p-6">
                         <div class="absolute inset-0 bg-[linear-gradient(rgba(0,210,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,210,255,0.02)_1px,transparent_1px)] bg-[size:15px_15px]"></div>
-                        <i class="fa-solid fa-book text-6xl text-neonMint/40 group-hover:scale-110 group-hover:text-neonMint/60 transition-all duration-500"></i>
-                        <span class="absolute top-4 right-4 bg-neonMint/20 text-neonMint text-[10px] font-mono font-bold tracking-widest px-3 py-1 rounded-full border border-neonMint/30">ACTIVE ARCHIVE</span>
+                        <i class="fa-solid fa-network-wired text-6xl text-neonMint/40 group-hover:scale-110 group-hover:text-neonMint/60 transition-all duration-500"></i>
+                        <span class="absolute top-4 right-4 bg-neonMint/20 text-neonMint text-[10px] font-mono font-bold tracking-widest px-3 py-1 rounded-full border border-neonMint/30">NETWORK</span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
                             <h3 class="text-xl font-bold text-white group-hover:text-neonMint transition-colors duration-300 flex items-center gap-2">
-                                <span>Library Inventory System</span>
-                                <i class="fa-solid fa-clock-rotate-left text-sm text-neonMint"></i>
+                                <span>LAN Topology Optimizer</span>
+                                <i class="fa-solid fa-circle-nodes text-sm text-neonMint animate-pulse"></i>
                             </h3>
                             <p class="text-gray-400 text-sm mt-3 font-light">
-                                Fast library management tool to organize physical book catalogues, loans, active student returns, and digital logging.
+                                Konfigurasi topologi LAN sarta routing IP bébas tabrakan pakét pikeun ngadukung ujian dumasar komputer sakola.
                             </p>
                         </div>
                         <div class="mt-6">
                             <div class="flex flex-wrap gap-2 mb-4 font-mono">
-                                <span class="text-[10px] bg-neonMint/10 text-neonMint border border-neonMint/20 px-2.5 py-1 rounded">PHP</span>
-                                <span class="text-[10px] bg-neonBlue/10 text-neonBlue border border-neonBlue/20 px-2.5 py-1 rounded">MySQL</span>
-                                <span class="text-[10px] bg-slate-800 text-gray-300 px-2.5 py-1 rounded">Bootstrap</span>
+                                <span class="text-[10px] bg-neonMint/10 text-neonMint border border-neonMint/20 px-2.5 py-1 rounded">LAN/WLAN</span>
+                                <span class="text-[10px] bg-neonBlue/10 text-neonBlue border border-neonBlue/20 px-2.5 py-1 rounded">Subnetting</span>
+                                <span class="text-[10px] bg-slate-800 text-gray-300 px-2.5 py-1 rounded">Nginx Portal</span>
                             </div>
                             <div class="flex justify-between items-center pt-2 border-t border-white/5">
-                                <a href="https://github.com/rifanijuni/" target="_blank" class="text-xs text-gray-400 hover:text-white font-mono flex items-center gap-1.5 transition-colors">
+                                <a href="https://github.com/abazii" target="_blank" class="text-xs text-gray-400 hover:text-white font-mono flex items-center gap-1.5 transition-colors">
                                     <i class="fab fa-github"></i> Source Code
                                 </a>
-                                <span class="text-xs text-gray-500 font-mono">Core Application</span>
+                                <span class="text-xs text-neonMint font-mono">Stable Base</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
-                <div class="glass-card rounded-xl overflow-hidden shadow-xl tilt-hover flex flex-col group border border-white/5 hover:border-neonBlue/30">
-                    <div class="relative overflow-hidden h-48 bg-gradient-to-br from-slate-900 to-cyan-950/80 flex items-center justify-center p-6">
+                <div class="glass-card rounded-xl overflow-hidden shadow-xl tilt-hover flex flex-col group border border-white/5 hover:border-neonPink/30 relative hud-corners">
+                    <div class="relative overflow-hidden h-48 bg-gradient-to-br from-slate-900 to-pink-950/80 flex items-center justify-center p-6">
                         <div class="absolute inset-0 bg-[linear-gradient(rgba(0,210,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,210,255,0.02)_1px,transparent_1px)] bg-[size:15px_15px]"></div>
-                        <i class="fa-solid fa-graduation-cap text-6xl text-neonBlue/40 group-hover:scale-110 group-hover:text-neonBlue/60 transition-all duration-500"></i>
-                        <span class="absolute top-4 right-4 bg-neonBlue/20 text-neonBlue text-[10px] font-mono font-bold tracking-widest px-3 py-1 rounded-full border border-neonBlue/30">INFRASTRUCTURE</span>
+                        <i class="fa-solid fa-camera text-6xl text-neonPink/40 group-hover:scale-110 group-hover:text-neonPink/60 transition-all duration-500"></i>
+                        <span class="absolute top-4 right-4 bg-neonPink/20 text-neonPink text-[10px] font-mono font-bold tracking-widest px-3 py-1 rounded-full border border-neonPink/30">CREATIVE</span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-xl font-bold text-white group-hover:text-neonBlue transition-colors duration-300 flex items-center gap-2">
-                                <span>E-Learning Infrastructure</span>
-                                <i class="fa-solid fa-network-wired text-sm text-neonBlue"></i>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neonPink transition-colors duration-300 flex items-center gap-2">
+                                <span>Landscape Photography</span>
+                                <i class="fa-solid fa-camera-retro text-sm text-neonPink"></i>
                             </h3>
                             <p class="text-gray-400 text-sm mt-3 font-light">
-                                Customized CMS portals deployed on Moodle alongside dedicated Nginx Load Balancers to secure student pathways.
+                                Galeri éksplorasi fotografis nganggo kaméra manual kalayan téma komposisi alam (landscape) sarta human interest.
                             </p>
                         </div>
                         <div class="mt-6">
                             <div class="flex flex-wrap gap-2 mb-4 font-mono">
-                                <span class="text-[10px] bg-neonBlue/10 text-neonBlue border border-neonBlue/20 px-2.5 py-1 rounded">Moodle</span>
-                                <span class="text-[10px] bg-neonMint/10 text-neonMint border border-neonMint/20 px-2.5 py-1 rounded">Nginx</span>
-                                <span class="text-[10px] bg-slate-800 text-gray-300 px-2.5 py-1 rounded">Load Balancer</span>
+                                <span class="text-[10px] bg-neonPink/10 text-neonPink border border-neonPink/20 px-2.5 py-1 rounded">Camera Manual</span>
+                                <span class="text-[10px] bg-neonBlue/10 text-neonBlue border border-neonBlue/20 px-2.5 py-1 rounded">Lightroom</span>
+                                <span class="text-[10px] bg-slate-800 text-gray-300 px-2.5 py-1 rounded">Canva Craft</span>
                             </div>
                             <div class="flex justify-between items-center pt-2 border-t border-white/5">
-                                <span class="text-xs text-gray-500 font-mono">Server Stack</span>
-                                <span class="text-xs text-neonMint font-mono font-bold">Stable</span>
+                                <span class="text-xs text-gray-500 font-mono">Visual Capture</span>
+                                <span class="text-xs text-neonPink font-mono font-bold">F-Stop Opt</span>
                             </div>
                         </div>
                     </div>
@@ -513,7 +633,6 @@
         </div>
     </section>
 
-    <!-- Skills Section -->
     <section id="skills" class="py-24 relative overflow-hidden z-10 border-t border-white/5">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16 relative">
@@ -522,87 +641,86 @@
                 </h2>
                 <div class="w-24 h-[3px] bg-gradient-to-r from-neonBlue to-neonMint mx-auto"></div>
                 <p class="text-gray-400 mt-6 max-w-2xl mx-auto font-light">
-                    The direct technologies, backend frameworks, and database structures I use daily to build highly reliable projects.
+                    Sistem operasi, framework, sarta software industri anu dikuasai pikeun ngarengsekeun rupa-rupa kabutuhan téknis.
                 </p>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-                <!-- Skill 1 -->
-                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonBlue/30 transition-all duration-300 group">
+                <!-- Skill 1: LAN Network -->
+                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonBlue/30 transition-all duration-300 group relative hud-corners">
                     <div class="w-16 h-16 mx-auto mb-4 bg-neonBlue/10 rounded-full flex items-center justify-center text-neonBlue group-hover:scale-110 transition-transform duration-300">
-                        <i class="fa-brands fa-laravel text-3xl"></i>
+                        <i class="fa-solid fa-network-wired text-3xl"></i>
                     </div>
-                    <h4 class="font-mono text-sm font-bold text-white">Laravel</h4>
-                    <span class="text-[10px] text-gray-500 font-mono">Backend Logic</span>
+                    <h4 class="font-mono text-sm font-bold text-white">LAN/WLAN</h4>
+                    <span class="text-[10px] text-gray-500 font-mono">Routing & Subnets</span>
                     <div class="w-full bg-slate-900 rounded-full h-1 mt-4 overflow-hidden">
-                        <div class="bg-neonBlue h-1 rounded-full" style="width: 88%"></div>
+                        <div class="bg-neonBlue h-1 rounded-full" style="width: 90%"></div>
                     </div>
                 </div>
 
-                <!-- Skill 2 -->
-                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonMint/30 transition-all duration-300 group">
+                <!-- Skill 2: Hardware -->
+                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonMint/30 transition-all duration-300 group relative hud-corners">
                     <div class="w-16 h-16 mx-auto mb-4 bg-neonMint/10 rounded-full flex items-center justify-center text-neonMint group-hover:scale-110 transition-transform duration-300">
-                        <i class="fa-brands fa-php text-3xl"></i>
+                        <i class="fa-solid fa-microchip text-3xl"></i>
                     </div>
-                    <h4 class="font-mono text-sm font-bold text-white">PHP</h4>
-                    <span class="text-[10px] text-gray-500 font-mono">Data Structures</span>
+                    <h4 class="font-mono text-sm font-bold text-white">Troubleshooting</h4>
+                    <span class="text-[10px] text-gray-500 font-mono">Hardware & Assembly</span>
                     <div class="w-full bg-slate-900 rounded-full h-1 mt-4 overflow-hidden">
-                        <div class="bg-neonMint h-1 rounded-full" style="width: 90%"></div>
+                        <div class="bg-neonMint h-1 rounded-full" style="width: 92%"></div>
                     </div>
                 </div>
 
-                <!-- Skill 3 -->
-                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonBlue/30 transition-all duration-300 group">
+                <!-- Skill 3: Windows Admin -->
+                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonBlue/30 transition-all duration-300 group relative hud-corners">
                     <div class="w-16 h-16 mx-auto mb-4 bg-neonBlue/10 rounded-full flex items-center justify-center text-neonBlue group-hover:scale-110 transition-transform duration-300">
-                        <i class="fa-solid fa-fire text-3xl"></i>
+                        <i class="fa-brands fa-windows text-3xl"></i>
                     </div>
-                    <h4 class="font-mono text-sm font-bold text-white">CodeIgniter</h4>
-                    <span class="text-[10px] text-gray-500 font-mono">MVC Apps</span>
+                    <h4 class="font-mono text-sm font-bold text-white">Windows OS</h4>
+                    <span class="text-[10px] text-gray-500 font-mono">System Administration</span>
                     <div class="w-full bg-slate-900 rounded-full h-1 mt-4 overflow-hidden">
                         <div class="bg-neonBlue h-1 rounded-full" style="width: 85%"></div>
                     </div>
                 </div>
 
-                <!-- Skill 4 -->
-                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonMint/30 transition-all duration-300 group">
+                <!-- Skill 4: MS Excel -->
+                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonMint/30 transition-all duration-300 group relative hud-corners">
                     <div class="w-16 h-16 mx-auto mb-4 bg-neonMint/10 rounded-full flex items-center justify-center text-neonMint group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-file-excel text-3xl"></i>
+                    </div>
+                    <h4 class="font-mono text-sm font-bold text-white">MS Excel Expert</h4>
+                    <span class="text-[10px] text-gray-500 font-mono">Data Tabulation</span>
+                    <div class="w-full bg-slate-900 rounded-full h-1 mt-4 overflow-hidden">
+                        <div class="bg-neonMint h-1 rounded-full" style="width: 88%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 5: Coding JS -->
+                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonBlue/30 transition-all duration-300 group relative hud-corners">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-neonBlue/10 rounded-full flex items-center justify-center text-neonBlue group-hover:scale-110 transition-transform duration-300">
                         <i class="fa-brands fa-js text-3xl"></i>
                     </div>
-                    <h4 class="font-mono text-sm font-bold text-white">JavaScript</h4>
-                    <span class="text-[10px] text-gray-500 font-mono">Dynamic Events</span>
+                    <h4 class="font-mono text-sm font-bold text-white">JS &amp; PHP</h4>
+                    <span class="text-[10px] text-gray-500 font-mono">Web Programming</span>
                     <div class="w-full bg-slate-900 rounded-full h-1 mt-4 overflow-hidden">
-                        <div class="bg-neonMint h-1 rounded-full" style="width: 80%"></div>
+                        <div class="bg-neonBlue h-1 rounded-full" style="width: 75%"></div>
                     </div>
                 </div>
 
-                <!-- Skill 5 -->
-                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonBlue/30 transition-all duration-300 group">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-neonBlue/10 rounded-full flex items-center justify-center text-neonBlue group-hover:scale-110 transition-transform duration-300">
-                        <i class="fa-solid fa-database text-3xl"></i>
+                <!-- Skill 6: Creative Photography -->
+                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonPink/30 transition-all duration-300 group relative hud-corners">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-neonPink/10 rounded-full flex items-center justify-center text-neonPink group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-camera-retro text-3xl"></i>
                     </div>
-                    <h4 class="font-mono text-sm font-bold text-white">MySQL</h4>
-                    <span class="text-[10px] text-gray-500 font-mono">Relational DB</span>
+                    <h4 class="font-mono text-sm font-bold text-white">Photography</h4>
+                    <span class="text-[10px] text-gray-500 font-mono">Visual Editing &amp; Art</span>
                     <div class="w-full bg-slate-900 rounded-full h-1 mt-4 overflow-hidden">
-                        <div class="bg-neonBlue h-1 rounded-full" style="width: 85%"></div>
-                    </div>
-                </div>
-
-                <!-- Skill 6 -->
-                <div class="glass-card p-6 rounded-xl text-center border border-white/5 hover:border-neonMint/30 transition-all duration-300 group">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-neonMint/10 rounded-full flex items-center justify-center text-neonMint group-hover:scale-110 transition-transform duration-300">
-                        <i class="fa-brands fa-bootstrap text-3xl"></i>
-                    </div>
-                    <h4 class="font-mono text-sm font-bold text-white">Bootstrap</h4>
-                    <span class="text-[10px] text-gray-500 font-mono">UI Components</span>
-                    <div class="w-full bg-slate-900 rounded-full h-1 mt-4 overflow-hidden">
-                        <div class="bg-neonMint h-1 rounded-full" style="width: 90%"></div>
+                        <div class="bg-neonPink h-1 rounded-full" style="width: 85%"></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
     <section id="contact" class="py-24 relative overflow-hidden z-10 border-t border-white/5">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
@@ -615,22 +733,22 @@
                         <div class="absolute -bottom-3 left-0 w-24 h-[3px] bg-gradient-to-r from-neonBlue to-neonMint"></div>
                     </div>
                     <p class="text-gray-400 font-light leading-relaxed">
-                        Have a deployment project, full-stack service inquiry, or backend code optimization challenge? Transmit your metrics through the secure dashboard now.
+                        Kirimkeun pesen, kolaborasi parangkat keras lab, routing topologi jaringan, atanapi panawaran magang sacara aman ngalangkungan enkripsi formulir ieu.
                     </p>
                     
                     <div class="space-y-4 font-mono text-sm">
                         <div class="flex items-center space-x-4">
-                            <span class="w-10 h-10 glass-card text-neonBlue rounded-lg flex items-center justify-center"><i class="fa-solid fa-envelope"></i></span>
+                            <span class="w-10 h-10 glass-card text-neonBlue rounded-lg flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></span>
                             <div>
                                 <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">SECURE TRANSMISSION</div>
-                                <div class="text-white">dzaki@dzaki.dev</div>
+                                <div class="text-white">dzakinf21@gmail.com</div>
                             </div>
                         </div>
                         <div class="flex items-center space-x-4">
-                            <span class="w-10 h-10 glass-card text-neonMint rounded-lg flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></span>
+                            <span class="w-10 h-10 glass-card text-neonMint rounded-lg flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></span>
                             <div>
                                 <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">COORDINATES</div>
-                                <div class="text-white">Yogyakarta, ID (GMT+7)</div>
+                                <div class="text-white">Randusari, Salam, Magelang (GMT+7)</div>
                             </div>
                         </div>
                     </div>
@@ -638,30 +756,30 @@
 
                 <!-- Contact Form Right -->
                 <div class="lg:col-span-7">
-                    <div class="glass-card p-8 rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden">
+                    <div class="glass-card p-8 rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden hud-corners">
                         <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-neonBlue to-neonMint"></div>
                         
                         <form id="contact-form" class="space-y-6" onsubmit="event.preventDefault(); handleSecureSend();">
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div class="space-y-2">
                                     <label class="text-xs font-mono text-neonBlue uppercase tracking-widest font-bold">CALLSIGN / NAME</label>
-                                    <input type="text" required class="w-full bg-slate-950/40 border border-white/10 rounded-lg p-3 text-white font-mono text-sm focus:outline-none focus:border-neonBlue transition-all" placeholder="E.g., Developer Alpha">
+                                    <input type="text" required class="w-full bg-slate-950/40 border border-white/10 rounded-lg p-3 text-white font-mono text-sm focus:outline-none focus:border-neonBlue transition-all" placeholder="Budi Santoso">
                                 </div>
                                 <div class="space-y-2">
                                     <label class="text-xs font-mono text-neonBlue uppercase tracking-widest font-bold">EMAIL ADDRESS</label>
-                                    <input type="email" required class="w-full bg-slate-950/40 border border-white/10 rounded-lg p-3 text-white font-mono text-sm focus:outline-none focus:border-neonBlue transition-all" placeholder="E.g., alpha@net.io">
+                                    <input type="email" required class="w-full bg-slate-950/40 border border-white/10 rounded-lg p-3 text-white font-mono text-sm focus:outline-none focus:border-neonBlue transition-all" placeholder="budi@net.io">
                                 </div>
                             </div>
                             <div class="space-y-2">
                                 <label class="text-xs font-mono text-neonBlue uppercase tracking-widest font-bold">MISSION SUBJECT</label>
-                                <input type="text" required class="w-full bg-slate-950/40 border border-white/10 rounded-lg p-3 text-white font-mono text-sm focus:outline-none focus:border-neonBlue transition-all" placeholder="E.g., Core Laravel Integration">
+                                    <input type="text" required class="w-full bg-slate-950/40 border border-white/10 rounded-lg p-3 text-white font-mono text-sm focus:outline-none focus:border-neonBlue transition-all" placeholder="Magang / Proyek Jaringan / PC Assembly">
                             </div>
                             <div class="space-y-2">
                                 <label class="text-xs font-mono text-neonBlue uppercase tracking-widest font-bold">DATA TRANSMISSION PAYLOAD</label>
-                                <textarea required rows="4" class="w-full bg-slate-950/40 border border-white/10 rounded-lg p-3 text-white font-mono text-sm focus:outline-none focus:border-neonBlue transition-all" placeholder="Enter framework specifications, target logic, or project details..."></textarea>
+                                <textarea required rows="4" class="w-full bg-slate-950/40 border border-white/10 rounded-lg p-3 text-white font-mono text-sm focus:outline-none focus:border-neonBlue transition-all" placeholder="Tuliskeun pesen atanapi detail kabutuhan téknis salira di dieu..."></textarea>
                             </div>
-                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-neonBlue to-neonElectric hover:from-neonElectric hover:to-neonBlue rounded-lg font-bold font-mono text-white text-sm shadow-lg hover:shadow-neonBlue/30 transition-all duration-500 border border-white/10 flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-paper-plane"></i> TRANSMIT DATA SECURELY
+                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-neonBlue to-neonElectric hover:from-neonElectric hover:to-neonBlue rounded-lg font-bold font-mono text-white text-sm shadow-lg hover:shadow-neonBlue/30 transition-all duration-500 border border-white/10 flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane animate-pulse"></i> TRANSMIT DATA SECURELY
                             </button>
                         </form>
                         
@@ -670,7 +788,7 @@
                             <i class="fa-solid fa-circle-check text-neonMint text-xl animate-pulse"></i>
                             <div>
                                 <h4 class="font-bold font-mono text-xs text-white">TRANSMISSION ESTABLISHED</h4>
-                                <p class="text-[11px] text-gray-400 font-light mt-0.5">Your communication has bypassed local nodes. Standby for sync coordinates.</p>
+                                <p class="text-[11px] text-gray-400 font-light mt-0.5">Komunikasi salira parantos dikirimkeun. Dzaki bakal langsung ngahubungi balik.</p>
                             </div>
                         </div>
                     </div>
@@ -687,19 +805,35 @@
                     <div class="text-xl font-bold tracking-wider font-mono mb-2">
                         <span class="gradient-text font-extrabold">dzaki</span>.dev
                     </div>
-                    <p class="text-xs text-gray-500 font-mono">© 2026 Muhammad Dzaki. Built with clean PHP &amp; custom electric scripts.</p>
+                    <p class="text-xs text-gray-500 font-mono">© 2026 Muhammad Dzaki Nurfadhil. Sleman &amp; Magelang. Powered by Electric Plexus Script.</p>
                 </div>
                 <div class="flex flex-wrap justify-center gap-6 font-mono text-xs">
                     <a href="#home" class="text-gray-400 hover:text-neonBlue transition-colors">Home</a>
                     <a href="#about" class="text-gray-400 hover:text-neonMint transition-colors">About</a>
-                    <a href="#projects" class="text-gray-400 hover:text-neonBlue transition-colors">Projects</a>
+                    <a href="#projects" class="text-gray-400 hover:text-neonBlue transition-colors">Deployments</a>
                     <a href="#contact" class="text-gray-400 hover:text-neonMint transition-colors">Contact</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Interactive Logic Javascript -->
+    <!-- Interactive Custom Loader (Dossier Sync) -->
+    <div id="dossier-sync-loader" class="fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4 hidden backdrop-blur-md">
+        <div class="glass-card max-w-sm w-full p-6 text-center border-neonBlue rounded-2xl space-y-6">
+            <div class="relative w-16 h-16 mx-auto">
+                <div class="absolute inset-0 rounded-full border-4 border-slate-900"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-neonBlue border-t-transparent animate-spin"></div>
+            </div>
+            <div>
+                <h3 class="font-mono font-bold text-white text-base">SYNCING DOSSIER DATA...</h3>
+                <p id="loader-status" class="text-xs text-gray-400 mt-2 font-mono">[01] Fetching CV data streams...</p>
+            </div>
+            <div class="w-full bg-slate-950 rounded-full h-1.5 overflow-hidden border border-white/5">
+                <div id="loader-progress" class="bg-gradient-to-r from-neonBlue to-neonMint h-full w-0 transition-all duration-300"></div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Smooth scrolling anchor fix
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -743,17 +877,18 @@
         const terminalContent = document.getElementById('terminal-content');
 
         const commands = {
-            help: "Available commands: <span class='text-neonBlue'>skills</span>, <span class='text-neonBlue'>bio</span>, <span class='text-neonBlue'>projects</span>, <span class='text-neonBlue'>clear</span>, <span class='text-neonBlue'>neofetch</span>",
-            skills: "Languages: PHP, JavaScript<br>Backend Frameworks: Laravel, CodeIgniter<br>Frontend & Styles: Bootstrap, Tailwind CSS<br>Databases: MySQL",
-            bio: "Callsign: Muhammad Dzaki (Dzaki). Dedicated informatics student focusing on scalable web architectures and optimal data operations.",
-            projects: "Active Builds:<br>1. <span class='text-neonBlue'>School Inventory System</span> (Laravel, MySQL, Tailwind)<br>2. <span class='text-neonMint'>Library Inventory System</span> (PHP, MySQL, Bootstrap)<br>3. <span class='text-neonBlue'>Moodle E-Learning Infrastructure</span> (Nginx, Moodle, MySQL)",
+            help: "Available commands: <span class='text-neonBlue'>skills</span>, <span class='text-neonBlue'>bio</span>, <span class='text-neonBlue'>projects</span>, <span class='text-neonPink'>matrix</span>, <span class='text-neonBlue'>clear</span>, <span class='text-neonBlue'>neofetch</span>",
+            skills: "Infrastruktur: LAN/WLAN Topology Routing sarta Troubleshooting Hardware<br>Data & Administration: Microsoft Excel Expert, Data Tabulation, Windows Server OS Admin<br>Programming: basic JS, basic PHP, sarta basic Laravel<br>Art / Creative: Photography, Digital Image Editing, Canva UI Design",
+            bio: "Callsign: M. Dzaki Nurfadhil (Dzaki). S1 Informatika Student at UPN \"Veteran\" Yogyakarta. Ex-SMK TKJ Bina Insan Mandiri. Professional Computer Lab Maintainer &amp; hardware systems technician.",
+            projects: "Current Active Infrastructure Projects:<br>1. <span class='text-neonBlue'>School Inventory System</span> (Excel Data Tabulation, VBA, Hardware Ledger)<br>2. <span class='text-neonMint'>LAN Topology Optimizer</span> (Subnetting, Routing stable connection)<br>3. <span class='text-neonPink'>Landscape Photography Gallery</span> (Art Portfolio, Camera, Editing)",
+            matrix: "Digital matrix rain overlay successfully activated in the backend canvas node stream! Command again or refresh to exit matrix override.",
             neofetch: `
 <span class='text-neonBlue'>dzaki@system</span><br>
 ----------------------<br>
-OS: Arch Linux x86_64<br>
-Uptime: 4 years, 2 months<br>
-Shell: zsh 5.9<br>
-Primary Stack: PHP, Laravel, MySQL, JS
+OS: <span class="bg-indigo-600 px-1 text-white rounded-sm font-bold select-all">Arch Linux x86_64</span><br>
+Education: S1 Informatika UPNVY (Active)<br>
+TKJ Base: SMK Bina Insan Mandiri 2024<br>
+Operational: Magelang, DIY sarta sakurilingna
 `
         };
 
@@ -765,7 +900,7 @@ Primary Stack: PHP, Laravel, MySQL, JS
                 terminalResults.appendChild(commandLine);
 
                 const responseLine = document.createElement('div');
-                responseLine.className = 'text-gray-400 mt-1 pl-2 border-l border-white/10';
+                responseLine.className = 'text-gray-300 mt-1 pl-2 border-l border-white/10 font-mono text-[11px] leading-relaxed';
 
                 if (query === 'clear') {
                     terminalResults.innerHTML = '';
@@ -773,10 +908,16 @@ Primary Stack: PHP, Laravel, MySQL, JS
                     return;
                 }
 
+                if (query === 'matrix') {
+                    // Trigger Matrix Mode in Background Canvas
+                    isMatrixMode = true;
+                    initMatrix();
+                }
+
                 if (commands[query]) {
                     responseLine.innerHTML = commands[query];
                 } else if (query !== '') {
-                    responseLine.innerHTML = `command not found: <span class="text-red-400">${query}</span>. Type <span class="text-neonBlue">help</span> for available routines.`;
+                    responseLine.innerHTML = `command not found: <span class="text-red-400">${query}</span>. Type <span class="text-neonBlue">help</span> for protocol instructions.`;
                 } else {
                     responseLine.innerHTML = '';
                 }
@@ -795,61 +936,129 @@ Primary Stack: PHP, Laravel, MySQL, JS
         function handleSecureSend() {
             const form = document.getElementById('contact-form');
             const successBanner = document.getElementById('form-success');
-            
-            // Simulating secure encryption transmit animation
             const origButton = form.querySelector('button[type="submit"]');
+            
             origButton.disabled = true;
-            origButton.innerHTML = `<i class="fa-solid fa-arrows-spin animate-spin"></i> ENCRYPTING DATA PIPELINE...`;
+            origButton.innerHTML = `<i class="fa-solid fa-arrows-spin animate-spin text-neonBlue"></i> ENCRYPTING PAYLOAD STREAMS...`;
             
             setTimeout(() => {
-                origButton.innerHTML = `<i class="fa-solid fa-wifi animate-pulse"></i> BROADCASTING PAYLOAD...`;
+                origButton.innerHTML = `<i class="fa-solid fa-wifi animate-pulse text-neonMint"></i> TRANSMITTING DATA NODES...`;
                 setTimeout(() => {
-                    origButton.innerHTML = `<i class="fa-solid fa-circle-check text-neonMint"></i> TRANSMISSION ESTABLISHED`;
+                    origButton.innerHTML = `<i class="fa-solid fa-circle-check text-neonMint"></i> SECURELY DEPLOYED`;
                     successBanner.classList.remove('hidden');
                     form.reset();
                 }, 1000);
             }, 1200);
         }
 
-        // Plexus Particle Network Code using Neon Electric Blue
+        // Dossier print sync emulator referencing cv.pdf
+        function simulateDossierPrint() {
+            const loader = document.getElementById('dossier-sync-loader');
+            const progress = document.getElementById('loader-progress');
+            const statusText = document.getElementById('loader-status');
+            
+            loader.classList.remove('hidden');
+            progress.style.width = '0%';
+            
+            const steps = [
+                { percent: '20%', label: '[01] Fetching CV data streams...' },
+                { percent: '50%', label: '[02] Constructing PDF structural layout...' },
+                { percent: '85%', label: '[03] Accessing local file cv.pdf sync nodes...' },
+                { percent: '100%', label: '[04] Transmission complete! Preparing print cache.' }
+            ];
+            
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < steps.length) {
+                    progress.style.width = steps[i].percent;
+                    statusText.textContent = steps[i].label;
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loader.classList.add('hidden');
+                        // Create a mock trigger to download the cv.pdf file locally
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = 'cv.pdf';
+                        downloadLink.download = 'CV_Muhammad_Dzaki_Nurfadhil.pdf';
+                        document.body.appendChild(downloadLink);
+                        downloadLink.click();
+                        document.body.removeChild(downloadLink);
+                    }, 500);
+                }
+            }, 700);
+        }
+
+        // Radar/Sonar visual click ripple wave
+        window.addEventListener('click', (e) => {
+            const ring = document.createElement('div');
+            ring.className = 'click-ring';
+            ring.style.left = `${e.clientX}px`;
+            ring.style.top = `${e.clientY}px`;
+            document.body.appendChild(ring);
+            
+            // Cleanup click rings
+            setTimeout(() => {
+                ring.remove();
+            }, 600);
+        });
+
+        /* ========================================================================= */
+        /* MULTILAYER CANVAS LOGIC: PLEXUS NETWORK + DATA PACKETS + OPTIONAL MATRIX  */
+        /* ========================================================================= */
         const canvas = document.getElementById('plexus-canvas');
         const ctx = canvas.getContext('2d');
 
         let particles = [];
-        let mouse = { x: null, y: null, radius: 140 };
+        let dataPackets = [];
+        let mouse = { x: null, y: null, radius: 150 };
+        let isMatrixMode = false;
+        
+        // Matrix Rain Parameters
+        let columns = [];
+        const fontSize = 11;
 
         function initCanvasSize() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
+            if (isMatrixMode) {
+                initMatrix();
+            }
         }
 
         class Particle {
             constructor() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 1;
-                this.speedX = (Math.random() - 0.5) * 0.35;
-                this.speedY = (Math.random() - 0.5) * 0.35;
-                this.color = Math.random() > 0.5 ? '#00d2ff' : '#00ffcc'; // Custom cyber themes
+                this.size = Math.random() * 2.5 + 1.2;
+                this.speedX = (Math.random() - 0.5) * 0.45;
+                this.speedY = (Math.random() - 0.5) * 0.45;
+                this.color = Math.random() > 0.4 ? '#00d2ff' : '#00ffcc';
+                this.pulseFactor = Math.random() * 0.05;
+                this.pulseSpeed = Math.random() * 0.02 + 0.01;
             }
 
             update() {
                 this.x += this.speedX;
                 this.y += this.speedY;
 
-                // Wall collision
+                // Bounce at walls
                 if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
                 if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
 
-                // Mouse interaction
+                // Pulse core glowing size
+                this.size += Math.sin(Date.now() * this.pulseSpeed) * this.pulseFactor * 0.2;
+                if (this.size < 0.5) this.size = 1;
+
+                // Interactive push-back from cursor
                 if (mouse.x && mouse.y) {
                     let dx = mouse.x - this.x;
                     let dy = mouse.y - this.y;
                     let distance = Math.sqrt(dx * dx + dy * dy);
                     if (distance < mouse.radius) {
                         const force = (mouse.radius - distance) / mouse.radius;
-                        this.x -= dx * force * 0.03;
-                        this.y -= dy * force * 0.03;
+                        this.x -= dx * force * 0.04;
+                        this.y -= dy * force * 0.04;
                     }
                 }
             }
@@ -858,16 +1067,80 @@ Primary Stack: PHP, Laravel, MySQL, JS
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fillStyle = this.color;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = this.color;
                 ctx.fill();
+                ctx.shadowBlur = 0; // reset
             }
+        }
+
+        class DataPacket {
+            constructor(p1, p2) {
+                this.startNode = p1;
+                this.endNode = p2;
+                this.progress = Math.random(); // Start at random points on the connection
+                this.speed = Math.random() * 0.006 + 0.003;
+                this.color = Math.random() > 0.5 ? '#ffffff' : '#00ffcc';
+            }
+
+            update() {
+                this.progress += this.speed;
+                if (this.progress >= 1) {
+                    this.progress = 0;
+                    // Dynamically choose new random neighbor to travel
+                    const neighbors = findNeighbors(this.endNode, 130);
+                    if (neighbors.length > 0) {
+                        this.startNode = this.endNode;
+                        this.endNode = neighbors[Math.floor(Math.random() * neighbors.length)];
+                    } else {
+                        // Re-initialize completely
+                        this.startNode = particles[Math.floor(Math.random() * particles.length)];
+                        this.endNode = particles[Math.floor(Math.random() * particles.length)];
+                    }
+                }
+            }
+
+            draw() {
+                // Linear interpolation to find packet coordinates
+                const x = this.startNode.x + (this.endNode.x - this.startNode.x) * this.progress;
+                const y = this.startNode.y + (this.endNode.y - this.startNode.y) * this.progress;
+
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function findNeighbors(node, maxDistance) {
+            return particles.filter(p => {
+                if (p === node) return false;
+                const dx = p.x - node.x;
+                const dy = p.y - node.y;
+                return Math.sqrt(dx * dx + dy * dy) < maxDistance;
+            });
         }
 
         function createNetwork() {
             particles = [];
-            const density = Math.floor((canvas.width * canvas.height) / 14000);
-            const maxParticles = Math.min(density, 90);
+            dataPackets = [];
+            const density = Math.floor((canvas.width * canvas.height) / 13000);
+            const maxParticles = Math.min(density, 80);
             for (let i = 0; i < maxParticles; i++) {
                 particles.push(new Particle());
+            }
+
+            // Create active packets flowing along connections
+            const packetCount = Math.min(Math.floor(maxParticles * 0.35), 25);
+            for (let i = 0; i < packetCount; i++) {
+                const node1 = particles[Math.floor(Math.random() * particles.length)];
+                const node2 = particles[Math.floor(Math.random() * particles.length)];
+                if (node1 !== node2) {
+                    dataPackets.push(new DataPacket(node1, node2));
+                }
             }
         }
 
@@ -878,30 +1151,74 @@ Primary Stack: PHP, Laravel, MySQL, JS
                     const dy = particles[i].y - particles[j].y;
                     const distance = Math.sqrt(dx * dx + dy * dy);
 
-                    if (distance < 120) {
-                        const alpha = (120 - distance) / 120 * 0.2;
+                    if (distance < 130) {
+                        const alpha = (130 - distance) / 130 * 0.16;
                         ctx.beginPath();
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
                         ctx.strokeStyle = `rgba(0, 210, 255, ${alpha})`;
-                        ctx.lineWidth = 0.8;
+                        ctx.lineWidth = 0.9;
                         ctx.stroke();
                     }
                 }
             }
         }
 
+        // Initialize Matrix Rain Drops
+        function initMatrix() {
+            const cols = Math.floor(canvas.width / fontSize) + 1;
+            columns = Array(cols).fill(0).map(() => Math.floor(Math.random() * -100));
+        }
+
+        function drawMatrixRain() {
+            ctx.fillStyle = 'rgba(2, 4, 10, 0.12)'; // Fading trace layer
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00ffcc';
+            ctx.font = `${fontSize}px monospace`;
+
+            for (let i = 0; i < columns.length; i++) {
+                const char = Math.random() > 0.5 ? '1' : '0';
+                const x = i * fontSize;
+                const y = columns[i] * fontSize;
+
+                // Draw bright header
+                if (Math.random() > 0.95) {
+                    ctx.fillStyle = '#ffffff';
+                } else {
+                    ctx.fillStyle = 'rgba(0, 210, 255, 0.7)';
+                }
+
+                ctx.fillText(char, x, y);
+
+                if (y > canvas.height && Math.random() > 0.985) {
+                    columns[i] = 0;
+                }
+                columns[i]++;
+            }
+        }
+
         function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (isMatrixMode) {
+                drawMatrixRain();
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            
+            // Draw original Plexus background layers
+            drawLines();
             particles.forEach(p => {
                 p.update();
                 p.draw();
             });
-            drawLines();
+            dataPackets.forEach(dp => {
+                dp.update();
+                dp.draw();
+            });
+
             requestAnimationFrame(animate);
         }
 
-        // Event Listeners for background
+        // Background system events
         window.addEventListener('resize', () => {
             initCanvasSize();
             createNetwork();
@@ -917,12 +1234,10 @@ Primary Stack: PHP, Laravel, MySQL, JS
             mouse.y = null;
         });
 
-        // Initialize Canvas on load
-        window.onload = function() {
-            initCanvasSize();
-            createNetwork();
-            animate();
-        };
+        // Setup onload trigger
+        initCanvasSize();
+        createNetwork();
+        animate();
     </script>
 </body>
 </html>
